@@ -49,7 +49,15 @@ That second thing is what breaks in production. This audits for it.
 | 3 | **Fabricated capabilities** | "Native Zed integration", "syncs with QuickBooks" — a `SKILL.md` has no API keys, OAuth, or network |
 | 4 | **Portable paths** | A skill pointing at `mcp_servers/data.db` loses every customer's data |
 | 5 | **Persistence honesty** | Does it instruct read-merge-write? Does it forbid claiming success without writing? |
-| 6 | **Verification protocol** | Emits the actual steps to prove it works — the part no linter does |
+| 6 | **Surface verification** | A skill can assume filesystem/network access it doesn't have on the surface it's actually sold for |
+| 7 | **Writer-tracing** | A data file existing is not proof the skill wrote it — I nearly deleted real code over this exact mistake |
+| 8 | **Trigger collision** | Two skills that can both plausibly match the same request will silently write to the wrong one |
+| 9 | **Verification protocol** | Emits the actual steps to prove it works — the part no linter does |
+
+Checks 6–8 were added 2026-08-12, after running this audit on an
+unrelated set of products and then testing them by hand anyway — the
+audit passed cleanly; manual testing found three more bugs it hadn't
+been taught to look for yet. Details in `skill-doctor/SKILL.md`.
 
 ## Install
 

@@ -42,8 +42,8 @@ that assumed filesystem access it didn't have on the surface it was
 being sold for; a data file whose existence was mistaken for proof the
 skill had run, when a different tool had actually written it; and two
 similarly-worded skills that silently collided over the same request.
-Checks 7–9 are those three bugs, generalised the same way the first six
-were.
+Checks 6–8 are those three bugs, generalised the same way the first
+five were.
 
 ---
 
@@ -196,7 +196,7 @@ failure observed: asked to confirm a saved budget, Claude produced a full
 table of correct-looking data from its own earlier message — while the
 file did not exist on disk at all.
 
-## Check 7 — Surface verification
+## Check 6 — Surface verification
 
 **Only applies if the skill reads or writes files, or otherwise assumes
 an environment.** A skill's instructions look identical regardless of
@@ -224,14 +224,14 @@ assumption:
 3. If yes to both, has anyone actually confirmed — not assumed — that
    the surface being sold to grants what the skill needs? "It worked
    when I tested it" is not sufficient if the test ran in a different
-   surface than the one being shipped to (see Check 8).
+   surface than the one being shipped to (see Check 7).
 
 If the skill is sold for a surface where it silently can't do what it
 claims, that's 🔴, not 🟡 — the buyer gets a confident, plausible-looking
 non-functional product, which is worse than an install that visibly
 fails.
 
-## Check 8 — File existence is not proof of execution
+## Check 7 — File existence is not proof of execution
 
 When auditing whether a stateful skill actually works, it's tempting to
 check for a data file and treat its presence as evidence. Don't. A file
@@ -253,7 +253,7 @@ running on the surface being audited — not you, not a different tool,
 not an earlier manual test that used different access. If you can't
 trace the writer, the file's existence tells you nothing.
 
-## Check 9 — Trigger collision between installed skills
+## Check 8 — Trigger collision between installed skills
 
 **Only applies when auditing more than one skill meant to coexist** —
 e.g. a standalone skill and a bundle that includes the same domain.
@@ -280,7 +280,7 @@ supersedes the standalone, and the standalone is withdrawn from sale
 once the bundle exists), or the trigger language is made genuinely
 distinct enough that ambiguity is rare, not just discouraged.
 
-## Check 10 — Emit the verification protocol
+## Check 9 — Emit the verification protocol
 
 This is the part that actually matters, and no structural validator does
 it. Produce concrete steps for the specific skill being audited.
@@ -315,7 +315,7 @@ Template — fill in the real prompt and real path:
    for — not whichever surface happens to be open. If it's sold for
    Claude Desktop chat and you have Claude Code access to the same
    machine, testing in Code proves nothing about what a buyer will
-   experience (see Check 7).
+   experience (see Check 6).
 ```
 
 **Why step 3 is load-bearing:** in the same conversation, Claude will
@@ -349,7 +349,7 @@ End with the honest caveat:
   correct for your jurisdiction. Same for confident-looking constants
   dressed up as data — e.g. hardcoded "industry benchmark" numbers with
   no cited source, sitting inside otherwise-real, otherwise-computed
-  logic. That's not a fabrication (Check 3) and won't fail Check 8's
+  logic. That's not a fabrication (Check 3) and won't fail Check 7's
   writer trace; it's a labeling problem this audit isn't built to catch.
 - **A clean report is not proof the skill works.** It means nothing
   obviously broken was found by reading. That is genuinely weaker than
