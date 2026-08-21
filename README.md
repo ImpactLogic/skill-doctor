@@ -105,6 +105,22 @@ separates a real pass from a convincing one.
   found *by reading*. That's genuinely weaker than testing, and treating
   it as a pass is the exact mistake this exists to prevent.
 
+## Related paid work
+
+skill-doctor is free and stays free. It exists because I audited my own
+Claude skills and found I'd been shipping broken ones.
+
+Some of what came out of that, I sell — including
+[Security Scanner](https://impactlogic.gumroad.com/l/security-scanner?utm_source=github&utm_medium=readme&utm_campaign=skill-doctor-launch),
+a skill that scans source files for hardcoded secrets, injection
+patterns, and unsafe shell calls. Pointing it at my own MCP server code
+turned up a real `eval()` arbitrary-code-execution bug in a document
+manager I'd written, which is the only endorsement I can honestly give
+it.
+
+Nothing here is a trial or a teaser for that. If skill-doctor is all you
+want, take it and go.
+
 ## Contributing
 
 Bug reports welcome, especially **"skill-doctor said X was fine and it
